@@ -1,0 +1,21 @@
+{
+  "name": "smart-sql-assistant",
+  "version": "1.0.0",
+  "description": "A production-ready system that translates natural language to secure PostgreSQL queries using LLMs.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.13.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

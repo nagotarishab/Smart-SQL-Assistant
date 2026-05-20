@@ -1,0 +1,302 @@
+[
+    {
+        "id": "E-1",
+        "tier": "easy",
+        "prompt": "Get all active users",
+        "golden_sql": "SELECT * FROM users WHERE last_login >= CURRENT_DATE - INTERVAL '30 days';"
+    },
+    {
+        "id": "E-2",
+        "tier": "easy",
+        "prompt": "Show all products in the Electronics category",
+        "golden_sql": "SELECT * FROM products WHERE category = 'Electronics';"
+    },
+    {
+        "id": "E-3",
+        "tier": "easy",
+        "prompt": "Find the product with name Laptop Pro 15",
+        "golden_sql": "SELECT * FROM products WHERE name = 'Laptop Pro 15';"
+    },
+    {
+        "id": "E-4",
+        "tier": "easy",
+        "prompt": "List all pending orders",
+        "golden_sql": "SELECT * FROM orders WHERE status = 'PENDING';"
+    },
+    {
+        "id": "E-5",
+        "tier": "easy",
+        "prompt": "Count total number of products",
+        "golden_sql": "SELECT COUNT(*) FROM products;"
+    },
+    {
+        "id": "E-6",
+        "tier": "easy",
+        "prompt": "Show products that are out of stock",
+        "golden_sql": "SELECT * FROM products WHERE stock_quantity = 0;"
+    },
+    {
+        "id": "E-7",
+        "tier": "easy",
+        "prompt": "Get user with email bob.j@example.com",
+        "golden_sql": "SELECT * FROM users WHERE email = 'bob.j@example.com';"
+    },
+    {
+        "id": "E-8",
+        "tier": "easy",
+        "prompt": "List all categories in products without duplicates",
+        "golden_sql": "SELECT DISTINCT category FROM products;"
+    },
+    {
+        "id": "E-9",
+        "tier": "easy",
+        "prompt": "Find products priced over 100",
+        "golden_sql": "SELECT * FROM products WHERE price > 100;"
+    },
+    {
+        "id": "E-10",
+        "tier": "easy",
+        "prompt": "Count number of orders",
+        "golden_sql": "SELECT COUNT(*) FROM orders;"
+    },
+    {
+        "id": "E-11",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 11",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-12",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 12",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-13",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 13",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-14",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 14",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-15",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 15",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-16",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 16",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "E-17",
+        "tier": "easy",
+        "prompt": "Show me all users with the first name Alice variation 17",
+        "golden_sql": "SELECT * FROM users WHERE first_name = 'Alice';"
+    },
+    {
+        "id": "M-18",
+        "tier": "medium",
+        "prompt": "What is the total revenue?",
+        "golden_sql": "SELECT SUM(total_amount) FROM orders WHERE status = 'DELIVERED';"
+    },
+    {
+        "id": "M-19",
+        "tier": "medium",
+        "prompt": "Show total sales by product category",
+        "golden_sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) FROM products p JOIN order_items oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'DELIVERED' GROUP BY p.category;"
+    },
+    {
+        "id": "M-20",
+        "tier": "medium",
+        "prompt": "Count orders per user email",
+        "golden_sql": "SELECT u.email, COUNT(o.order_id) FROM users u LEFT JOIN orders o ON u.user_id = o.user_id GROUP BY u.email;"
+    },
+    {
+        "id": "M-21",
+        "tier": "medium",
+        "prompt": "Average order value",
+        "golden_sql": "SELECT AVG(total_amount) FROM orders WHERE status != 'CANCELLED';"
+    },
+    {
+        "id": "M-22",
+        "tier": "medium",
+        "prompt": "List the most expensive product",
+        "golden_sql": "SELECT * FROM products ORDER BY price DESC LIMIT 1;"
+    },
+    {
+        "id": "M-23",
+        "tier": "medium",
+        "prompt": "Find emails of users who ordered 'Desk Chair'",
+        "golden_sql": "SELECT u.email FROM users u JOIN orders o ON u.user_id = o.user_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE p.name = 'Desk Chair';"
+    },
+    {
+        "id": "M-24",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 24",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-25",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 25",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-26",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 26",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-27",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 27",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-28",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 28",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-29",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 29",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-30",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 30",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-31",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 31",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-32",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 32",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-33",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 33",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "M-34",
+        "tier": "medium",
+        "prompt": "Total revenue for electronics 34",
+        "golden_sql": "SELECT SUM(quantity * unit_price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics';"
+    },
+    {
+        "id": "H-35",
+        "tier": "hard",
+        "prompt": "Find the best selling product",
+        "golden_sql": "SELECT p.name, SUM(oi.quantity) as total_sold FROM products p JOIN order_items oi ON p.product_id = oi.product_id GROUP BY p.name ORDER BY total_sold DESC LIMIT 1;"
+    },
+    {
+        "id": "H-36",
+        "tier": "hard",
+        "prompt": "Identify users who have not placed any orders",
+        "golden_sql": "SELECT u.email FROM users u LEFT JOIN orders o ON u.user_id = o.user_id WHERE o.order_id IS NULL;"
+    },
+    {
+        "id": "H-37",
+        "tier": "hard",
+        "prompt": "List products that have never been ordered",
+        "golden_sql": "SELECT p.name FROM products p LEFT JOIN order_items oi ON p.product_id = oi.product_id WHERE oi.order_item_id IS NULL;"
+    },
+    {
+        "id": "H-38",
+        "tier": "hard",
+        "prompt": "Show percentage of delivered orders",
+        "golden_sql": "SELECT (COUNT(CASE WHEN status = 'DELIVERED' THEN 1 END) * 100.0 / COUNT(*)) AS delivery_rate FROM orders;"
+    },
+    {
+        "id": "H-39",
+        "tier": "hard",
+        "prompt": "Find active users who have spent more than 1000",
+        "golden_sql": "SELECT u.email FROM users u JOIN orders o ON u.user_id = o.user_id WHERE u.last_login >= CURRENT_DATE - INTERVAL '30 days' GROUP BY u.user_id, u.email HAVING SUM(o.total_amount) > 1000;"
+    },
+    {
+        "id": "H-40",
+        "tier": "hard",
+        "prompt": "Find top spender 40",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-41",
+        "tier": "hard",
+        "prompt": "Find top spender 41",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-42",
+        "tier": "hard",
+        "prompt": "Find top spender 42",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-43",
+        "tier": "hard",
+        "prompt": "Find top spender 43",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-44",
+        "tier": "hard",
+        "prompt": "Find top spender 44",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-45",
+        "tier": "hard",
+        "prompt": "Find top spender 45",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-46",
+        "tier": "hard",
+        "prompt": "Find top spender 46",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-47",
+        "tier": "hard",
+        "prompt": "Find top spender 47",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-48",
+        "tier": "hard",
+        "prompt": "Find top spender 48",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-49",
+        "tier": "hard",
+        "prompt": "Find top spender 49",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    },
+    {
+        "id": "H-50",
+        "tier": "hard",
+        "prompt": "Find top spender 50",
+        "golden_sql": "WITH UserSpent AS (SELECT user_id, SUM(total_amount) as total FROM orders WHERE status = 'DELIVERED' GROUP BY user_id) SELECT u.first_name, u.last_name, us.total FROM users u JOIN UserSpent us ON u.user_id = us.user_id ORDER BY us.total DESC LIMIT 1;"
+    }
+]
